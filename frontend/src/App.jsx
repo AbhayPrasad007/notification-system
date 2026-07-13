@@ -9,7 +9,7 @@ function App() {
 
   const loadNotifications = () => {
     // Fetch notifications
-    fetch("http://localhost:5000/notifications?page=1&limit=10", {
+    fetch("https://notification-system-84nt.onrender.com/notifications?page=1&limit=10", {
       headers: {
         "X-Tenant-Id": "t1",
         "X-User-Id": "u1",
@@ -22,7 +22,7 @@ function App() {
       .catch((error) => console.error(error));
 
     // Fetch unread count
-    fetch("http://localhost:5000/notifications/unread-count", {
+    fetch("https://notification-system-84nt.onrender.com/notifications/unread-count", {
       headers: {
         "X-Tenant-Id": "t1",
         "X-User-Id": "u1",
@@ -36,7 +36,7 @@ function App() {
   };
 
   const markAsRead = (id) => {
-    fetch(`http://localhost:5000/notifications/${id}/read`, {
+    fetch(`https://notification-system-84nt.onrender.com/notifications/${id}/read`, {
       method: "PATCH",
       headers: {
         "X-Tenant-Id": "t1",
@@ -51,7 +51,7 @@ function App() {
   };
 
   const markAllAsRead = () => {
-    fetch("http://localhost:5000/notifications/read-all", {
+    fetch("https://notification-system-84nt.onrender.com/notifications/read-all", {
       method: "PATCH",
       headers: {
         "X-Tenant-Id": "t1",
@@ -128,7 +128,13 @@ function App() {
                   <div className="notification-text">
                     <h3>{notification.title}</h3>
 
-                    <span className={notification.read ? "status read-status" : "status unread-status"}>
+                    <span
+                      className={
+                        notification.read
+                          ? "status read-status"
+                          : "status unread-status"
+                      }
+                    >
                       {notification.read ? "Read" : "Unread"}
                     </span>
                   </div>
