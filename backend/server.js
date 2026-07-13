@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
-const notifications = require("./data/notifications");
+const initialNotifications = require("./data/notifications");
+let notifications = JSON.parse(JSON.stringify(initialNotifications));
 
 const app = express();
 const PORT = 5000;
@@ -178,6 +179,16 @@ app.post("/trigger/creator-replied", (req, res) => {
 
   res.status(201).json(notification);
 });
+
+
+app.post("/reset-demo", (req, res) => {
+  notifications = JSON.parse(JSON.stringify(initialNotifications));
+
+  res.json({
+    message: "Demo reset successfully",
+  });
+});
+
 
 // Start Server
 app.listen(PORT, () => {

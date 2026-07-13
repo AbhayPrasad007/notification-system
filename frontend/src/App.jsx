@@ -65,6 +65,17 @@ function App() {
       .catch((error) => console.error(error));
   };
 
+  const resetDemo = () => {
+    fetch("https://notification-system-84nt.onrender.com/reset-demo", {
+      method: "POST",
+    })
+      .then((response) => response.json())
+      .then(() => {
+        loadNotifications();
+      })
+      .catch((error) => console.error(error));
+  };
+
   useEffect(() => {
     loadNotifications();
   }, []);
@@ -107,9 +118,15 @@ function App() {
             >
               <h2>Notifications</h2>
 
-              <button className="mark-all-btn" onClick={markAllAsRead}>
-                Mark All as Read
-              </button>
+              <div style={{ display: "flex", gap: "10px" }}>
+                <button className="mark-all-btn" onClick={markAllAsRead}>
+                  Mark All as Read
+                </button>
+
+                <button className="mark-all-btn" onClick={resetDemo}>
+                  Reset Demo
+                </button>
+              </div>
             </div>
 
             {notifications.map((notification) => (
